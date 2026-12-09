@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stage CV – Tuva Simensen</title>
+<meta name="description" content="Stage CV, releases and booking for Tuva Simensen, singer-songwriter from Haugesund. Booking: tuva.simensen@gmail.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#152916; --paper:#c8d4bc; --muted:#3a5a3d; --line:rgba(30,51,32,0.20); --accent:#4a6e4c;
+    --text:#182a1a; --card:rgba(255,255,255,0.22);
+    --serif:'Cormorant Garamond', Georgia, serif; --sans:'DM Mono', ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);font-weight:300;font-size:13px;background:var(--paper);color:var(--text);line-height:1.7}
+  strong,.gig .t{font-weight:400}
+  a{color:inherit}
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px}
+
+  /* top bar */
+  header.top{position:sticky;top:0;background:rgba(185,200,172,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
+  header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+  header.top a.home{font-family:var(--serif);font-size:18px;font-weight:300;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+  header.top nav a{font-size:10px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;margin-left:18px;color:var(--muted)}
+  header.top nav a:hover{color:var(--ink)}
+
+  .hero{padding:72px 0 40px}
+  .hero h1{font-family:var(--serif);font-weight:300;color:var(--ink);font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.1}
+  .hero p.lead{max-width:640px;margin-top:18px;font-size:14px}
+  .hero .facts{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+  .pill{display:inline-block;border:1px solid var(--ink);border-radius:999px;padding:4px 12px;font-size:.75rem;letter-spacing:.05em;text-transform:uppercase}
+
+  section{padding:48px 0;border-top:1px solid var(--line)}
+  .num{font-size:9px;letter-spacing:.35em;text-transform:uppercase;color:var(--muted)}
+  h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.4rem,5vw,3.4rem);color:var(--ink);line-height:1;margin:4px 0 22px}
+  h3{font-weight:600;font-size:1rem;margin:22px 0 8px}
+
+  /* projects */
+  .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);padding:20px}
+  .card h3{margin-top:0;font-family:var(--serif);font-weight:400;color:var(--ink);font-size:1.3rem}
+  .card .meta{font-size:.8rem;color:var(--muted);margin-bottom:8px}
+  .card ul{list-style:none;font-size:.9rem}
+
+  /* filters */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .filters button{font:inherit;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;background:transparent;border:1px solid var(--ink);border-radius:999px;padding:5px 13px;cursor:pointer}
+  .filters button.on{background:var(--ink);color:var(--paper)}
+
+  /* timeline */
+  .year{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .year:last-child{border-bottom:0}
+  .year .y{font-family:var(--serif);color:var(--ink);font-size:1.6rem;line-height:1}
+  .gig{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:6px 0}
+  .gig .d{font-size:.8rem;color:var(--muted);padding-top:3px;white-space:nowrap}
+  .gig .t{font-weight:600}
+  .gig .v{font-size:.92rem}
+  .gig .n{font-size:.85rem;color:var(--muted)}
+  .tag{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:1px 6px;margin-left:6px;white-space:nowrap;vertical-align:2px}
+  .upcoming{background:var(--card);border:1px solid var(--ink);padding:18px 20px;margin-bottom:26px}
+  .upcoming h3{margin-top:0}
+  .empty{color:var(--muted);font-size:.9rem}
+
+  /* releases */
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+  /* rider */
+  .tabs{display:flex;gap:0;border:1px solid var(--ink);width:fit-content;margin-bottom:20px;flex-wrap:wrap}
+  .tabs button{font:inherit;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;background:transparent;border:0;padding:8px 16px;cursor:pointer}
+  .tabs button.on{background:var(--ink);color:var(--paper)}
+  .rider{display:none}
+  .rider.on{display:block}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .stageplot{background:#fff;border:1px solid var(--line);padding:14px;font-family:ui-monospace,Menlo,monospace;font-size:.78rem;white-space:pre;overflow-x:auto;line-height:1.45}
+  .note{font-size:.85rem;color:var(--muted);margin-top:10px}
+  .draft{background:#fff7d6;border:1px dashed #b59b2b;padding:10px 14px;font-size:.85rem;margin-bottom:18px}
+  ul.plain{padding-left:18px;font-size:.92rem}
+  .btn{display:inline-block;font:inherit;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--paper);border:0;padding:11px 18px;cursor:pointer;text-decoration:none;margin:6px 8px 0 0}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+
+  footer{padding:40px 0 60px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+
+  @media (max-width:640px){
+    header.top nav a{margin-left:12px;font-size:.7rem}
+    .year{grid-template-columns:1fr}
+    .grid2{grid-template-columns:1fr}
+    .gig{grid-template-columns:58px 1fr}
+  }
+
+  /* print: "Download rider" prints only the rider + contact */
+  @media print{
+    header.top,.filters,.tabs,.btn,footer,.no-print{display:none!important}
+    body{background:#fff}
+    section{border:0;padding:16px 0}
+    body.print-rider section:not(#rider):not(#booking){display:none}
+    body.print-rider .hero{display:none}
+    .rider{display:block!important;page-break-inside:avoid;margin-bottom:24px}
+    .draft{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!--
+=====================================================================
+  HOW TO UPDATE THIS PAGE  (only edit inside the <script> at the bottom)
+  ---------------------------------------------------------------
+  1. Add a gig: copy one line in PERFORMANCES and change the values.
+       date:    "2026-05-14" (full date)  or  "2026-05" (month)  or  "2026" (year only)
+       project: "Solo"  |  "Duo"  |  "Band"  |  "Haugesund Viseklubb"  (anything you like – it becomes a filter button)
+       type:    "Concert" | "Festival" | "Radio" | "Competition" | "Support" ...
+       link:    optional URL (ticket page, article, video). Leave "" if none.
+  2. Future dates appear automatically under "Upcoming" – no extra work.
+  3. Add a release: copy one line in RELEASES.
+  Order doesn't matter – the page sorts everything by date.
+=====================================================================
+-->
+
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="index.html">Tuva Simensen</a>
+    <nav>
+      <a href="#releases">Releases</a>
+      <a href="#cv">Stage CV</a>
+      <a href="#booking">Booking</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <span class="num">Music · Stage CV</span>
+    <h1>Tuva Simensen<br><em>singer-songwriter</em></h1>
+    <p class="lead">Singer-songwriter from Haugesund, writing in the Norwegian <em>vise</em> tradition with a pull towards indie, alternative and rock. Honest lyrics, a melancholic, slightly desperate sound and a distinctive voice. Performing since 2005. Available solo, as a duo with guitarist, or with full band.</p>
+    <p class="lead" style="font-size:13px">Tuva started out on TV Haugaland's <em>Hitmaker</em> in 2005 and has written songs on guitar since she was twelve. Inspired by Patti Smith, Ane Brun, Tori Amos and Joni Mitchell. During her student years in Bergen and Oslo she played stages such as Kvarteret, Hulen, Lille, Gamla and Qadis. Her collaboration with Eirik Medby began in 2010 and led to the <em>Long Distance EP</em>, recorded at Gamle Slaktehuset.</p>
+    <div class="facts">
+      <span class="pill">Haugesund / Oslo</span>
+      <span class="pill">Vocals · Guitar</span>
+      <span class="pill">Since 2005</span>
+      <span class="pill">Radio 102 Topp 40</span>
+    </div>
+    <p style="margin-top:22px">
+      <a class="btn" href="#booking">Book</a>
+    </p>
+  </div>
+
+  <!-- 001 PROJECTS -->
+  <section id="projects">
+    <span class="num">001</span>
+    <h2>Formats</h2>
+    <div class="projects">
+      <div class="card">
+        <h3>Tuva Simensen – solo</h3>
+        <div class="meta">Vocals &amp; acoustic guitar</div>
+        <p style="font-size:.9rem">Intimate singer-songwriter set. Fits listening rooms, vise clubs, cafés, libraries and literature houses.</p>
+      </div>
+      <div class="card">
+        <h3>Duo</h3>
+        <div class="meta">Vocals &amp; guitar + guitarist</div>
+        <p style="font-size:.9rem">Two guitars, acoustic and/or electric, with backing vocals. A fuller sound that still fits small and mid-size rooms.</p>
+      </div>
+      <div class="card">
+        <h3>Full band</h3>
+        <div class="meta">Vocals &amp; guitar, guitar, bass, drums</div>
+        <p style="font-size:.9rem">The songs with drive and volume – indie and alternative rock. For clubs, festivals and bigger events.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 002 RELEASES -->
+  <section id="releases">
+    <span class="num">002</span>
+    <h2>Releases</h2>
+    <table>
+      <thead><tr><th>Year</th><th>Title</th><th>Format</th><th>Artist</th></tr></thead>
+      <tbody id="releaseRows"></tbody>
+    </table>
+    <p style="margin-top:18px">
+      <a class="btn ghost" href="https://open.spotify.com/artist/5CLH1nVZZ4xBzh6qelSNCd" target="_blank" rel="noopener">Spotify · Tuva</a>
+      <a class="btn ghost" href="https://open.spotify.com/artist/04TIqIgubMdrXPJuRDHPxO" target="_blank" rel="noopener">Spotify · Mölte</a>
+      <a class="btn ghost" href="https://soundcloud.com/tuva-simensen" target="_blank" rel="noopener">SoundCloud</a>
+      <a class="btn ghost" href="https://urort.p3.no/artist/TuvaSimensen" target="_blank" rel="noopener">Urørt</a>
+    </p>
+  </section>
+
+  <!-- 003 STAGE CV -->
+  <section id="cv">
+    <span class="num">003</span>
+    <h2>Stage CV</h2>
+
+    <div class="upcoming" id="upcoming">
+      <h3>Upcoming</h3>
+      <div id="upcomingList"></div>
+    </div>
+
+    <div class="filters" id="filters"></div>
+    <div id="timeline"></div>
+    <p class="note">Selected performances. More dates being added.</p>
+  </section>
+
+  <!-- 004 PRESS & MEDIA -->
+  <section id="press">
+    <span class="num">004</span>
+    <h2>Radio &amp; press</h2>
+    <ul class="plain" id="pressList"></ul>
+  </section>
+
+  <!-- 005 BOOKING -->
+  <section id="booking">
+    <span class="num">005</span>
+    <h2>Booking</h2>
+    <p>For concerts, festivals, private events and collaborations:</p>
+    <p style="margin-top:12px;font-size:1.1rem">
+      <strong>Tuva Simensen</strong> – <a href="mailto:tuva.simensen@gmail.com?subject=Booking%20request">tuva.simensen@gmail.com</a>
+    </p>
+    <p class="note">Please include date, venue, format (solo / duo / band), set length and available PA.</p>
+    <p style="margin-top:14px">
+      <a class="btn" href="mailto:tuva.simensen@gmail.com?subject=Booking%20request&body=Date%3A%0AVenue%20%2F%20town%3A%0AFormat%20(solo%20%2F%20duo%20%2F%20full%20band)%3A%0ASet%20length%3A%0APA%20%2F%20technician%20available%3A%0AFee%20%2F%20budget%3A%0A">Send booking request</a>
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Tuva Simensen · <a href="index.html">Back to main page</a> · <a href="https://instagram.com/ts_molte" target="_blank" rel="noopener">Instagram</a></div>
+</footer>
+
+<script>
+/* =====================================================================
+   EDIT HERE  ↓↓↓   (see instructions at the top of the file)
+   ===================================================================== */
+
+const PERFORMANCES = [
+  // { date:"YYYY-MM-DD", title:"", venue:"", city:"", project:"", type:"", note:"", link:"" },
+
+  { date:"2025-03-08", title:"Mölte – EP release concert", venue:"Pitters Kafè", city:"Haugesund", project:"Mölte", type:"Concert", note:"Release show for the debut EP.", link:"https://tikkio.com/tickets/53190-molte-releasekonsert-pa-pitters" },
+  { date:"2024-09-09", title:"Kulturelt Smågodt – Haugesund Viseklubb on tour", venue:"Norheim kulturhus", city:"Karmøy", project:"Haugesund Viseklubb", type:"Concert", note:"Six songwriters presenting their own songs.", link:"" },
+  { date:"2024-06-15", title:"Haugesund Viseklubb on tour", venue:"På Kaien", city:"Sævelandsvik", project:"Haugesund Viseklubb", type:"Concert", note:"With Ida H, Knut Gundersen, Sara & Elida and Eivind Jul.", link:"" },
+  { date:"2022-12-27", title:"Uhøvla julegarp", venue:"Høvleriet", city:"Haugesund", project:"Solo", type:"Concert", note:"Annual Christmas pop/rock show, in cooperation with Sondre F. Dales minnefond.", link:"" },
+  { date:"2021", title:"AutoStore – global company gathering", venue:"Big stage", city:"", project:"", type:"Corporate", note:"Lead vocalist with the AutoStore band, for an audience of 700 employees.", link:"" },
+  { date:"2021-11-25", title:"Christmas vise evening – Haugesund Viseklubb", venue:"Pitters Kafè", city:"Haugesund", project:"Haugesund Viseklubb", type:"Concert", note:"Eleven local artists.", link:"" },
+  { date:"2021-11-24", title:"Live studio session – “Have Yourself a Merry Little Christmas”", venue:"Radio 102", city:"Haugesund", project:"Solo", type:"Radio", note:"", link:"https://radio102.no/kultur/musikk-og-konsert/pitters-skal-bades-i-julestemning-98158/" },
+  { date:"2020-05-19", title:"Sildastream – streamed concert for Flyktninghjelpen", venue:"Facebook (online)", city:"", project:"Solo", type:"Stream", note:"Benefit concert for the Norwegian Refugee Council.", link:"" },
+  { date:"2019-09-25", title:"Girl Tech Fest", venue:"Haugesund folkebibliotek", city:"Haugesund", project:"Solo", type:"Event", note:"Coding event for 100 first-grade girls in Haugesund.", link:"" },
+  { date:"2018-02-17", title:"The Norwegian International Seagull Festival", venue:"", city:"Haugesund", project:"Solo", type:"Festival", note:"2 concerts, 17–18 February.", link:"" },
+  { date:"2015-10", title:"Kulturnatt Haugesund", venue:"Totalen and Café René", city:"Haugesund", project:"Solo", type:"Festival", note:"2 concerts.", link:"" },
+  { date:"2015-02-05", title:"Support for Viktor Lindblom", venue:"Qadis", city:"Oslo", project:"Solo", type:"Support", note:"", link:"" },
+  { date:"2013-09-16", title:"Bandwagon – regional final", venue:"Djervhallen", city:"Haugesund", project:"Solo", type:"Competition", note:"With band, performing own song “The Factory”.", link:"https://radio102.no/dykk-i-102-arkivet/bandwagon-tuva-simensen-8m-43s-36158/" },
+  { date:"2013-09-16", title:"Radio 102 – live broadcast", venue:"Radio 102", city:"Haugesund", project:"Solo", type:"Radio", note:"In connection with the Bandwagon competition.", link:"" },
+  { date:"2013-09-15", title:"Skapåbar", venue:"Skapåbar", city:"Haugesund", project:"Solo", type:"Concert", note:"", link:"" },
+  { date:"2006", title:"Rockfest Haugesund – support for Thomas Dybdahl", venue:"Maritim Hall", city:"Haugesund", project:"Solo", type:"Support", note:"", link:"" },
+  { date:"2005", title:"Hitmaker – TV Haugaland", venue:"TV Haugaland", city:"Haugesund", project:"Solo", type:"TV", note:"Start of her music career.", link:"" },
+  { date:"", title:"Student years in Bergen", venue:"Kvarteret and Hulen", city:"Bergen", project:"Solo", type:"Concert", note:"Years to be added.", link:"" },
+  { date:"", title:"Student years in Oslo", venue:"Lille, Gamla and Qadis", city:"Oslo", project:"Solo", type:"Concert", note:"Years to be added.", link:"" },
+  { date:"", title:"Glede – en hyllest til lysere tider", venue:"Haugesund Viseklubb", city:"Haugesund", project:"Haugesund Viseklubb", type:"Concert", note:"Regional artists, songs about joy. Date and venue to be added.", link:"" },
+  { date:"", title:"AutoStore band – Christmas parties, summer parties and events", venue:"", city:"", project:"", type:"Corporate", note:"Lead vocalist at various company Christmas parties, summer parties and events. Years to be added.", link:"" },
+  { date:"", title:"Corporate events 2013–2024", venue:"", city:"Haugesund, Bergen and region", project:"Solo", type:"Corporate", note:"Company Christmas dinner (2024), company anniversary (2020), doctoral dinner (2014), company event (2013).", link:"" },
+  { date:"", title:"Various engagements 2006–2021", venue:"", city:"", project:"Solo", type:"Private event", note:"Weddings, funerals, dinners, private festivals and small stages.", link:"" },
+];
+
+const RELEASES = [
+  // { year:"", title:"", format:"Single | EP | Album", artist:"", link:"" },
+  { year:"2025", title:"Debut EP (title to be added) – incl. “Silence Breakers”, “Stonewall Riots”", format:"EP · 3 tracks", artist:"Mölte", link:"https://open.spotify.com/artist/04TIqIgubMdrXPJuRDHPxO" },
+  { year:"2022", title:"Soul (feat. Kval)", format:"Single", artist:"Tuva Simensen", link:"" },
+  { year:"2022", title:"DeComposure / Analysis", format:"Single", artist:"Tuva Simensen", link:"" },
+  { year:"2022", title:"Polarized", format:"Single", artist:"Tuva Simensen", link:"" },
+  { year:"2022", title:"Enabler", format:"Single", artist:"Tuva Simensen", link:"" },
+  { year:"2013", title:"Long Distance (2013 Edition) – Driftwood, Midnight Sun, All My Best Soldiers, The Factory", format:"EP · recorded at Gamle Slaktehuset", artist:"Tuva Simensen", link:"" },
+];
+
+const PRESS = [
+  // { text:"", link:"" },
+  { text:"Radio 102 – “Nå fronter Tuva sitt eget rockeband” (Mölte), March 2025", link:"https://radio102.no/kultur/musikk-og-konsert/na-fronter-tuva-sitt-eget-rockeband-111475/" },
+  { text:"Haugesunds Avis – Uhøvla julegarp line-up, Dec 2022", link:"https://www.h-avis.no/her-er-arets-artister-til-uhovla-julegarp/s/5-62-1449832" },
+  { text:"Radio 102 – Christmas live session and Viseklubb preview, Nov 2021", link:"https://radio102.no/kultur/musikk-og-konsert/pitters-skal-bades-i-julestemning-98158/" },
+  { text:"Radio 102 – Bandwagon feature on “The Factory”, Sept 2013", link:"https://radio102.no/dykk-i-102-arkivet/bandwagon-tuva-simensen-8m-43s-36158/" },
+  { text:"Several releases on the Radio 102 Topp 40 list", link:"" },
+  { text:"Haugesunds Avis – coverage of the Bandwagon regional final, 2013", link:"" },
+  { text:"Rogalyd artist profiles – Tuva Simensen and Mölte", link:"https://www.rogalyd.no/artist/tuva-simensen" },
+  { text:"NRK P3 Urørt – Tuva Simensen and Mölte", link:"https://urort.p3.no/artist/molte" },
+];
+
+/* =====================================================================
+   NO NEED TO EDIT BELOW THIS LINE
+   ===================================================================== */
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const today=new Date().toISOString().slice(0,10);
+function fmt(d){
+  if(!d) return "–";
+  const [y,m,day]=d.split("-");
+  if(day) return `${+day} ${MONTHS[+m-1]}`;
+  if(m) return MONTHS[+m-1];
+  return "";
+}
+function gigHTML(g,showYear){
+  const yr = showYear && g.date ? " "+g.date.slice(0,4) : "";
+  const title = g.link ? `<a href="${esc(g.link)}" target="_blank" rel="noopener">${esc(g.title)}</a>` : esc(g.title);
+  const place=[g.venue!==g.title?g.venue:"",g.city].filter(Boolean).map(esc).join(", ");
+  return `<div class="gig"><div class="d">${fmt(g.date)}${yr}</div><div>
+    <span class="t">${title}</span>${g.project?`<span class="tag">${esc(g.project)}</span>`:""}${g.type?`<span class="tag">${esc(g.type)}</span>`:""}
+    ${place?`<div class="v">${place}</div>`:""}${g.note?`<div class="n">${esc(g.note)}</div>`:""}</div></div>`;
+}
+let filter="All";
+function render(){
+  const past=PERFORMANCES.filter(g=>!g.date||g.date<today);
+  const up=PERFORMANCES.filter(g=>g.date&&g.date.length===10&&g.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
+  document.getElementById("upcomingList").innerHTML = up.length? up.map(g=>gigHTML(g,true)).join("") :
+    `<p class="empty">No public dates right now – <a href="#booking">get in touch</a> for bookings.</p>`;
+  const list=past.filter(g=>filter==="All"||g.project===filter);
+  const groups={};
+  list.forEach(g=>{const y=g.date?g.date.slice(0,4):"Earlier";(groups[y]=groups[y]||[]).push(g)});
+  const years=Object.keys(groups).sort((a,b)=>a==="Earlier"?1:b==="Earlier"?-1:b.localeCompare(a));
+  document.getElementById("timeline").innerHTML = years.map(y=>`<div class="year"><div class="y">${y==="Earlier"?"Other":y}</div><div>${
+    groups[y].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(g=>gigHTML(g,false)).join("")}</div></div>`).join("")
+    || `<p class="empty">Nothing here yet.</p>`;
+}
+const projects=["All",...new Set(PERFORMANCES.map(g=>g.project).filter(Boolean))];
+document.getElementById("filters").innerHTML=projects.map(p=>`<button class="${p==="All"?"on":""}" data-p="${esc(p)}">${esc(p)}</button>`).join("");
+document.getElementById("filters").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  filter=b.dataset.p; document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b)); render();
+});
+render();
+
+document.getElementById("releaseRows").innerHTML=RELEASES.sort((a,b)=>b.year.localeCompare(a.year)).map(r=>
+  `<tr><td>${esc(r.year)}</td><td>${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.title)}</a>`:esc(r.title)}</td><td>${esc(r.format)}</td><td>${esc(r.artist)}</td></tr>`).join("");
+document.getElementById("pressList").innerHTML=PRESS.map(p=>`<li>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.text)}</a>`:esc(p.text)}</li>`).join("");
+
+document.getElementById("yr").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
