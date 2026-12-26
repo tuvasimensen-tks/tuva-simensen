@@ -559,6 +559,10 @@
     .shop-info summary { padding: 16px 18px; }
     .shop-info-body { padding: 18px 18px 20px; }
   }
+  .shop-item.is-sold .shop-item-img img { opacity: 0.55; filter: grayscale(0.4); }
+  .shop-item.is-sold .shop-badge { background: var(--heading); color: #f2f5ee; }
+  .shop-sold { color: var(--mist); border-style: dashed; cursor: default; }
+  .shop-sold:hover { background: none; }
   .shop-note { margin-top: 32px; font-size: 12px; color: var(--ash); }
   .shop-note a { color: var(--sage); }
   @media (max-width: 900px) {
@@ -1173,7 +1177,13 @@ We didn't train enough.</div>
         <div class="shop-item-series">Editions 3–20 · Framed with passepartout · 950 kr</div>
         <a class="shop-buy" href="mailto:tuva.simensen@gmail.com?subject=Print%3A%20Powerfugl%20%28framed%29&amp;body=Hi%20Tuva%2C%0A%0AI%20would%20like%20to%20buy%20the%20framed%20print%20%22Powerfugl%22%20%28950%20kr%29.%0A%0AName%3A%0AAddress%20/%20pickup%3A%0A">Buy by email →</a>
       </div>
-      <!-- TO ADD A PRINT: copy a shop-item block above. Remove the shop-badge span if there are several left. To mark sold out, delete the block. -->
+      <div class="shop-item is-sold">
+        <div class="shop-item-img"><img src="IMG_4167.jpeg" alt="Omsorgsfugl — lino print, yellow bird on green" loading="lazy"><span class="shop-badge">Sold out</span></div>
+        <div class="shop-item-name">Omsorgsfugl</div>
+        <div class="shop-item-series">Birds on the Wire · Lino print</div>
+        <span class="shop-buy shop-sold">Sold out</span>
+      </div>
+      <!-- TO ADD A PRINT: copy a shop-item block above. Remove the shop-badge span if there are several left. To mark sold out, add "is-sold" to the shop-item, set the badge to "Sold out" and swap the buy link for the Sold out span (see Omsorgsfugl). -->
     </div>
     <div class="birds-nav">
       <button type="button" data-prev aria-label="Previous prints">←</button>
